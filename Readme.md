@@ -18,17 +18,32 @@ DevOps engineer in **Pune**. I build the road from `git push` to a running Kuber
 
 ---
 
-### 🚀 Flagship: [DevBoard on EKS](https://github.com/onkarghugare08/devboard-starter)
+### 🚀 Flagship: [DevBoard: DevSecOps + GitOps on AWS EKS, with a self-hosted AI](https://github.com/onkarghugare08/devboard-starter)
 
-React + Go + Postgres, taken from Docker Compose → Kind → **AWS EKS**, deployed with **GitOps**.
+A React + Go + Postgres task tracker with a **self-hosted AI assistant** (Ollama, no paid API), taken from `docker compose up` to **AWS EKS** built with **Terraform** and deployed by **Argo CD** to **dev / staging / prod**.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/onkarghugare08/devboard-starter/main/docs/images/app-ai-assistant.png" width="49%" alt="DevBoard on prod with the AI assistant"/>
+  <img src="https://raw.githubusercontent.com/onkarghugare08/devboard-starter/main/docs/images/argocd-apps.png" width="49%" alt="Argo CD: all apps Synced and Healthy"/>
+</p>
 
 ```
-git push ─► checks ─► build & push ─► image scan ─► update manifests ─► ArgoCD sync ─► EKS
-            CodeQL      Docker Hub      Trivy         tag bump in        self-heal     Envoy Gateway
-            Gitleaks    (short SHA)                   k8s/eks/                         + AWS NLB, EBS
-            govulncheck
-            hadolint
+git push ─► 8-stage DevSecOps pipeline (GitHub Actions) ─► commit new tag to deploy/envs/dev
+            gitleaks · govulncheck · npm audit                     │
+            go test · gosec · eslint · vitest · hadolint           ▼
+            build · Trivy image scan · push to ECR          Argo CD ─► dev      :8082
+                                                                  │
+            promote.yml: re-scan the same image, no rebuild ──────┼─► staging  :8081
+                         manual approval for prod ────────────────┴─► prod :80 (RDS, HPA)
 ```
+
+- **Infrastructure as code:** Terraform for VPC, EKS 1.36, RDS Postgres, ECR and IAM. State in a versioned S3 bucket with native locking. The whole platform comes up with one `apply` and goes away with one `destroy`.
+- **No stored cloud keys:** GitHub Actions reaches AWS through **OIDC**, pods use **EKS Pod Identity**, and secrets come from **AWS Secrets Manager** via External Secrets.
+- **GitOps:** an Argo CD app-of-apps installs the platform (LB controller, Cluster Autoscaler, Envoy Gateway, monitoring) and all three environments. Git history is the deploy log, and a rollback is a `git revert`.
+- **Observability and AIOps:** Prometheus, Grafana, Loki and Alloy. Alertmanager sends alerts to the backend, and the in-cluster LLM explains each one in plain English.
+- **Security:** images went from 5 CRITICAL and 85 HIGH CVEs to 0 CRITICAL / 0 HIGH (distroless and unprivileged nginx). The Trivy gate blocks any regression.
+
+📖 [Every command, start to teardown](https://github.com/onkarghugare08/devboard-starter#run-it-on-aws-eks-step-by-step) · [Screenshots](https://github.com/onkarghugare08/devboard-starter#screenshots)
 
 ---
 
@@ -56,6 +71,10 @@ git push ─► checks ─► build & push ─► image scan ─► update manif
 <img src="https://img.shields.io/badge/Amazon_EKS-FF9900?style=flat-square&logo=amazoneks&logoColor=white"/>
 <img src="https://img.shields.io/badge/ArgoCD-EF7B4D?style=flat-square&logo=argo&logoColor=white"/>
 <img src="https://img.shields.io/badge/Helm-0F1689?style=flat-square&logo=helm&logoColor=white"/>
+<img src="https://img.shields.io/badge/Prometheus-E6522C?style=flat-square&logo=prometheus&logoColor=white"/>
+<img src="https://img.shields.io/badge/Grafana-F46800?style=flat-square&logo=grafana&logoColor=white"/>
+<img src="https://img.shields.io/badge/Loki-F2CC0C?style=flat-square&logo=grafana&logoColor=black"/>
+<img src="https://img.shields.io/badge/Ollama-000000?style=flat-square&logo=ollama&logoColor=white"/>
 <img src="https://img.shields.io/badge/Trivy-1904DA?style=flat-square&logo=aqua&logoColor=white"/>
 <img src="https://img.shields.io/badge/Gitleaks-CC0000?style=flat-square"/>
 <img src="https://img.shields.io/badge/CodeQL-2F3337?style=flat-square&logo=github&logoColor=white"/>

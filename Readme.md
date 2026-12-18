@@ -14,7 +14,7 @@ DevOps engineer in **Pune**. I build the road from `git push` to a running Kuber
 
 - 🟢 **Open to:** DevOps, Cloud and SRE fresher roles (Pune or remote)
 - 💼 **Experience:** DevOps Trainee at Fortune Cloud (Aug 2024 to Apr 2025), independent projects since May 2025
-- 🌱 **Learning now:** Ansible, Prometheus and Grafana
+- 🌱 **Learning now:** Ansible, and going deeper on observability (Prometheus, Grafana and Loki, already running in DevBoard)
 
 ---
 

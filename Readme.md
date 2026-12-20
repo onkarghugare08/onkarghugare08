@@ -47,6 +47,21 @@ git push ─► 8-stage DevSecOps pipeline (GitHub Actions) ─► commit new ta
 
 ---
 
+### ☁️ Second project: [Save Poor: serverless donation platform on AWS](https://github.com/onkarghugare08/save-poor-aws-serverless)
+
+A food and clothes donation app for a small NGO. I built it in college as a Java and MySQL app, then modernised it in December 2026 and ran it on **AWS Lambda, RDS, S3 and CloudFront**, all built with **Terraform**. The AWS site is switched off to save cost; the app runs locally with Docker.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/onkarghugare08/save-poor-aws-serverless/main/docs/screenshots/home.png" width="49%" alt="Save Poor home page"/>
+  <img src="https://raw.githubusercontent.com/onkarghugare08/save-poor-aws-serverless/main/docs/screenshots/pipeline.png" width="49%" alt="Save Poor pipeline run on GitHub Actions"/>
+</p>
+
+- **CI/CD without stored keys:** GitHub Actions builds, tests and scans with Trivy, then deploys through **OIDC** and smoke-tests the live site.
+- **Database:** moved from MySQL to a private **RDS PostgreSQL** database, with Flyway migrations.
+- **Monitoring:** CloudWatch alarms, a budget alert, an uptime check and a [runbook](https://github.com/onkarghugare08/save-poor-aws-serverless/blob/main/docs/runbook.md).
+
+---
+
 ### 🛠️ More projects
 
 | Project | What it shows |

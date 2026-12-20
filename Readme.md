@@ -92,7 +92,6 @@ A food and clothes donation app for a small NGO. I built it in college as a Java
 <img src="https://img.shields.io/badge/Ollama-000000?style=flat-square&logo=ollama&logoColor=white"/>
 <img src="https://img.shields.io/badge/Trivy-1904DA?style=flat-square&logo=aqua&logoColor=white"/>
 <img src="https://img.shields.io/badge/Gitleaks-CC0000?style=flat-square"/>
-<img src="https://img.shields.io/badge/CodeQL-2F3337?style=flat-square&logo=github&logoColor=white"/>
 <img src="https://img.shields.io/badge/SonarQube-4E9BCD?style=flat-square&logo=sonarqube&logoColor=white"/>
 
 </div>

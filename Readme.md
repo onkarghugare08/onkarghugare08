@@ -67,7 +67,6 @@ A food and clothes donation app for a small NGO. I built it in college as a Java
 | Project | What it shows |
 |---|---|
 | **[Terraform AWS Multi-Env](https://github.com/onkarghugare08/terraform-aws-multi-env-infrastructure)** | Modular **Terraform**: VPC (public/private subnets, IGW), EC2, Security Groups, S3, DynamoDB for dev/staging/prod with workspaces, tfvars and an **S3 remote backend**. |
-| **[Trendify on Kubernetes](https://github.com/onkarghugare08/trendify-ecommerce)** | MERN app on **Kubernetes**: Ingress, ConfigMaps/Secrets, PV/PVC, probes, resource limits, **HPA**, **RBAC**, backup CronJob, rolling updates. |
 | **[DevBoard DevSecOps](https://github.com/onkarghugare08/My_devboard)** | **GitHub Actions** security pipeline: SonarQube, OWASP ZAP (DAST), dependency, secret and image scans. |
 | **[Flask + MySQL on Docker](https://github.com/onkarghugare08/flask-mysql-docker)** | Multi-stage Dockerfile, Docker Compose, environment-based config. |
 

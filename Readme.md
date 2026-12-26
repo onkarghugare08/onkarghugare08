@@ -14,7 +14,7 @@ DevOps engineer in **Pune**. I build the road from `git push` to a running Kuber
 
 - 🟢 **Open to:** DevOps, Cloud and SRE fresher roles (Pune or remote)
 - 💼 **Experience:** DevOps Trainee at Fortune Cloud (Aug 2024 to Apr 2025), independent projects since May 2025
-- 🌱 **Learning now:** Ansible, and going deeper on observability (Prometheus, Grafana and Loki, already running in DevBoard)
+- 🌱 **Learning now:** Ansible (used in TrendWear to set up the EKS cluster), and going deeper on observability (Prometheus, Grafana and Loki, already running in DevBoard)
 
 ---
 
@@ -62,6 +62,24 @@ A food and clothes donation app for a small NGO. I built it in college as a Java
 
 ---
 
+### 🚨 Third project: [TrendWear: DevOps and AIOps for an online shop on AWS EKS](https://github.com/onkarghugare08/trendwear-aiops)
+
+A MERN clothing shop taken from one laptop to **AWS EKS**. When it breaks, an alert turns into an incident report automatically, and a person decides on the fix. The shop code started from [Trend_Wear](https://github.com/GhugareSanika/Trend_Wear); I added the tests, security fixes, containers, pipeline, infrastructure, monitoring and AIOps. It ran on AWS in December 2026 and is switched off to save cost; it runs locally with Docker Compose.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/onkarghugare08/trendwear-aiops/main/docs/screenshots/argocd-healthy.png" width="49%" alt="Argo CD showing TrendWear Synced and Healthy"/>
+  <img src="https://raw.githubusercontent.com/onkarghugare08/trendwear-aiops/main/docs/screenshots/grafana-outage.png" width="49%" alt="Grafana dashboard during the TrendWear failure drills"/>
+</p>
+
+- **AIOps:** my [Incident Helper](https://github.com/onkarghugare08/incident-helper) (LangGraph, Chroma and a local Ollama model) reads pods, events and logs, finds the matching runbook and drafts the report. Its Kubernetes access is read-only.
+- **Tested with real outages:** I stopped MongoDB, Redis and the backend on EKS. Each drill produced one report about 4 minutes after the stop. The drills also showed that an error-rate alert alone misses a full outage, so I added a readiness alert.
+- **Infrastructure:** **Terraform** builds the network, EKS, ECR and CloudFront. **Ansible** installs Argo CD, Argo Rollouts, Prometheus and Grafana.
+- **Delivery:** GitHub Actions tests, scans with Trivy and pushes to ECR through **OIDC**, then Argo CD deploys the Helm chart. Backend canary releases with automatic rollback were tested on a local cluster.
+
+📖 [Project guide](https://github.com/onkarghugare08/trendwear-aiops/blob/main/docs/PROJECT_GUIDE.md) · [Incident reports](https://github.com/onkarghugare08/trendwear-aiops/tree/main/aiops/reports)
+
+---
+
 ### 🛠️ More projects
 
 | Project | What it shows |
@@ -78,7 +96,7 @@ A food and clothes donation app for a small NGO. I built it in college as a Java
 
 <div align="center">
 
-<img src="https://skillicons.dev/icons?i=aws,terraform,docker,kubernetes,linux,bash,git,githubactions,jenkins,go,python,nodejs,postgres,mysql"/>
+<img src="https://skillicons.dev/icons?i=aws,terraform,ansible,docker,kubernetes,linux,bash,git,githubactions,jenkins,go,python,nodejs,postgres,mysql,mongodb,redis"/>
 
 <br/>
 
